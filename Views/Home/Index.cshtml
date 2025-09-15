@@ -1,0 +1,33 @@
+﻿@model List<Message>
+@{
+    ViewData["Title"] = "Chat Room";
+}
+
+<link rel="stylesheet" href="~/css/chat.css" />
+
+<div class="chat-container">
+    <div id="nameOverlay" class="name-overlay">
+        <div class="name-box">
+            <h2>Nhập tên của bạn</h2>
+            <input id="nameInput" placeholder="Tên..." />
+            <button id="nameSave">Xác nhận</button>
+        </div>
+    </div>
+
+    <div class="chat-panel">
+        <ul id="messagesList" class="messages">
+            @foreach (var msg in Model)
+            {
+                <li class="message" data-name="@msg.Name"><span class="meta">@msg.Name</span><div class="text">@msg.Content</div></li>
+            }
+        </ul>
+
+        <div class="input-row">
+            <input id="messageInput" placeholder="Nhập tin nhắn..." />
+            <button id="sendButton">Gửi</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.0/signalr.min.js"></script>
+<script src="~/js/chat.js"></script>
